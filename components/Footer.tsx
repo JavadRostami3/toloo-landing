@@ -1,3 +1,6 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { InstagramIcon, Linkedin02Icon, NewTwitterIcon, TelegramIcon } from "@hugeicons/core-free-icons";
+
 export default function Footer() {
   return (
     <footer className="w-full bg-page border-t border-line" style={{ height: 420 }}>
@@ -140,34 +143,10 @@ function FooterLink({ children }: { children: React.ReactNode }) {
 
 function SocialIcon({ name }: { name: string }) {
   const icons: Record<string, React.ReactNode> = {
-    twitter: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M4 4L10.5 12.5M10.5 12.5L4 20H6L12 14L17 20H20L13.5 11.5M10.5 12.5L13.5 11.5M13.5 11.5L20 4H17L12 10L7 4H4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    ),
-    linkedin: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M7 10V17" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M11 13V10" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M11 13C11 11 13 10 14.5 10C16 10 17 11 17 13V17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M11 17V13" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <circle cx="7" cy="7" r="1" fill="white"/>
-        <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" strokeWidth="1.5"/>
-      </svg>
-    ),
-    telegram: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M21 3L10 14" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M21 3L14 21L10 14L3 11L21 3Z" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    ),
-    instagram: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" strokeWidth="1.5"/>
-        <circle cx="12" cy="12" r="5" stroke="white" strokeWidth="1.5"/>
-        <circle cx="18" cy="6" r="1" fill="white"/>
-      </svg>
-    ),
+    twitter: <HugeiconsIcon icon={NewTwitterIcon} size={20} color="white" strokeWidth={1.6} />,
+    linkedin: <HugeiconsIcon icon={Linkedin02Icon} size={20} color="white" strokeWidth={1.6} />,
+    telegram: <HugeiconsIcon icon={TelegramIcon} size={20} color="white" strokeWidth={1.6} />,
+    instagram: <HugeiconsIcon icon={InstagramIcon} size={20} color="white" strokeWidth={1.6} />,
   };
 
   return (

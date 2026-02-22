@@ -144,12 +144,13 @@ export default function Header() {
             }}
           >
             {/* Logo — right in RTL */}
-            <div style={{
-              width: 52, height: 52, flexShrink: 0,
-              borderRadius: "50%",
-              border: "2px solid rgba(96,165,250,0.5)",
-              background: "rgba(11,18,32,0.6)",
-            }} />
+            <div style={{ width: 52, height: 52, flexShrink: 0 }}>
+              <img
+                src="/logo/Toloo-logo.png"
+                alt="Toloo"
+                style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+              />
+            </div>
 
             {/* Nav */}
             <nav style={{ display: "flex", alignItems: "center", gap: 32 }}>
@@ -180,8 +181,9 @@ export default function Header() {
               className="font-kalameh font-medium"
               style={{
                 fontSize: 14,
-                borderRadius: 12,
-                padding: "9px 22px",
+                borderRadius: 99,
+                height: 46,
+                padding: "0 24px",
                 background: "#3B82F6",
                 color: "#fff",
                 border: "none",

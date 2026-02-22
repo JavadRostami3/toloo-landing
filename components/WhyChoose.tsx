@@ -1,3 +1,6 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CustomerService01Icon, GraduateMaleIcon, Route02Icon, Target02Icon } from "@hugeicons/core-free-icons";
+
 export default function WhyChoose() {
   const cards = [
     {
@@ -25,38 +28,13 @@ export default function WhyChoose() {
   const renderIcon = (type: string) => {
     switch (type) {
       case "target":
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="10" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <circle cx="12" cy="12" r="5" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <path d="M22 12H17" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        );
+        return <HugeiconsIcon icon={Target02Icon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
       case "route":
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="18" cy="6" r="4" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <circle cx="5" cy="19" r="3" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <path d="M16 9C14 13 10 15 8 17" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        );
+        return <HugeiconsIcon icon={Route02Icon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
       case "support":
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M5 12C5 8.13401 8.13401 5 12 5C15.866 5 19 8.13401 19 12V17" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-            <path d="M19 14H17C16.4477 14 16 14.4477 16 15V18C16 18.5523 16.4477 19 17 19H19C19.5523 19 20 18.5523 20 18V14Z" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <path d="M5 14H7C7.55228 14 8 14.4477 8 15V18C8 18.5523 7.55228 19 7 19H5C4.44772 19 4 18.5523 4 18V14Z" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <path d="M19 17C19 20 16 21 13 21" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        );
+        return <HugeiconsIcon icon={CustomerService01Icon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
       case "mortarboard":
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M2 8L12 3L22 8L12 13L2 8Z" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M6 11V17L12 20L18 17V11" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M19 9.5V16.5" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        );
+        return <HugeiconsIcon icon={GraduateMaleIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
       default:
         return null;
     }

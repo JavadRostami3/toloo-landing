@@ -1,3 +1,6 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ClipboardIcon, ComputerIcon, GraduateMaleIcon } from "@hugeicons/core-free-icons";
+
 export default function WhatWeDo() {
   const cards = [
     {
@@ -20,29 +23,11 @@ export default function WhatWeDo() {
   const renderIcon = (type: string) => {
     switch (type) {
       case "clipboard":
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-            <rect x="9" y="3" width="6" height="4" rx="1" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <path d="M9 12H15M9 16H13" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        );
+        return <HugeiconsIcon icon={ClipboardIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
       case "pc-case":
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="4" width="18" height="14" rx="2" stroke="#1E3A8A" strokeWidth="1.5"/>
-            <path d="M7 22H17M12 18V22" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-            <circle cx="12" cy="11" r="3" stroke="#1E3A8A" strokeWidth="1.5"/>
-          </svg>
-        );
+        return <HugeiconsIcon icon={ComputerIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
       case "mortarboard":
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M2 8L12 3L22 8L12 13L2 8Z" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M6 11V17L12 20L18 17V11" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M19 9.5V16.5" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        );
+        return <HugeiconsIcon icon={GraduateMaleIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
       default:
         return null;
     }

@@ -1,29 +1,24 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  ArrowRight01Icon,
+  BookOpen01Icon,
+  BookmarkCheckIcon,
+  ComputerCheckIcon,
+  Message02Icon,
+} from "@hugeicons/core-free-icons";
+
 export default function AcademySpotlight() {
   const features = [
     {
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M4 19V5C4 3.89543 4.89543 3 6 3H18C19.1046 3 20 3.89543 20 5V19L12 15L4 19Z" fill="#1E3A8A"/>
-        </svg>
-      ),
+      icon: <HugeiconsIcon icon={BookmarkCheckIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />,
       text: "دوره‌های حضوری و آنلاین با مسیر مشخص",
     },
     {
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <rect x="4" y="4" width="16" height="13" rx="2" stroke="#1E3A8A" strokeWidth="1.5"/>
-          <path d="M9 21H15" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M10 10L11.5 11.5L14 9" stroke="#1E3A8A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
-      ),
+      icon: <HugeiconsIcon icon={ComputerCheckIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />,
       text: "پیگیری پیشرفت و یادگیر با lms طلوع",
     },
     {
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C14.7614 22 17.5 21 17.5 21L22 22L21 17.5C21 17.5 22 14.7614 22 12C22 6.47715 17.5228 2 12 2Z" fill="#1E3A8A"/>
-        </svg>
-      ),
+      icon: <HugeiconsIcon icon={Message02Icon} size={24} color="#1E3A8A" strokeWidth={1.5} />,
       text: "وبیارهای تخصصی و جلسات تکمیلی",
     },
   ];
@@ -41,10 +36,7 @@ export default function AcademySpotlight() {
               style={{ width: 215, height: 225, borderRadius: 24 }}
             >
               {/* Book icon */}
-              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
-                <path d="M3.4 5.1H17V30.88H5.1C4.16 30.88 3.4 30.12 3.4 29.18V5.1Z" fill="#93C5FD"/>
-                <path d="M17 5.1H30.6V29.18C30.6 30.12 29.84 30.88 28.9 30.88H17V5.1Z" fill="#93C5FD"/>
-              </svg>
+              <HugeiconsIcon icon={BookOpen01Icon} size={34} color="#93C5FD" strokeWidth={1.8} />
               <span
                 className="font-satoshi font-bold text-white"
                 style={{ fontSize: 32, marginTop: 12 }}
@@ -128,9 +120,9 @@ export default function AcademySpotlight() {
             }}
           >
             <span>مشاهده دوره‌ها</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ transform: "rotate(180deg)" }}>
-              <path d="M8 5V19L19 12L8 5Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round"/>
-            </svg>
+            <div style={{ transform: "rotate(180deg)", display: "flex", alignItems: "center" }}>
+              <HugeiconsIcon icon={ArrowRight01Icon} size={24} color="white" strokeWidth={1.8} />
+            </div>
           </button>
         </div>
       </div>
