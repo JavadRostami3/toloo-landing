@@ -1,1 +1,9 @@
 node_modules
+
+.next
+.env
+.env.local
+tsconfig.tsbuildinfo
+.vscode
+.DS_Store
+node_modules/
