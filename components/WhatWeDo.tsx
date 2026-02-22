@@ -17,7 +17,7 @@ export default function WhatWeDo() {
     },
   ];
 
-  const renderIcon = (type) => {
+  const renderIcon = (type: string) => {
     switch (type) {
       case "clipboard":
         return (

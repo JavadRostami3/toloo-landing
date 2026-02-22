@@ -115,7 +115,7 @@ export default function Footer() {
   );
 }
 
-function FooterHeading({ children }) {
+function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
     <h4
       className="font-sahel font-bold text-white"
@@ -126,7 +126,7 @@ function FooterHeading({ children }) {
   );
 }
 
-function FooterLink({ children }) {
+function FooterLink({ children }: { children: React.ReactNode }) {
   return (
     <a
       href="#"
@@ -138,8 +138,8 @@ function FooterLink({ children }) {
   );
 }
 
-function SocialIcon({ name }) {
-  const icons = {
+function SocialIcon({ name }: { name: string }) {
+  const icons: Record<string, React.ReactNode> = {
     twitter: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
         <path d="M4 4L10.5 12.5M10.5 12.5L4 20H6L12 14L17 20H20L13.5 11.5M10.5 12.5L13.5 11.5M13.5 11.5L20 4H17L12 10L7 4H4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

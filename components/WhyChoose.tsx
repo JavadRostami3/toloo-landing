@@ -22,7 +22,7 @@ export default function WhyChoose() {
     },
   ];
 
-  const renderIcon = (type) => {
+  const renderIcon = (type: string) => {
     switch (type) {
       case "target":
         return (
