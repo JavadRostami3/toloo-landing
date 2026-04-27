@@ -1,8 +1,23 @@
+import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import HeroSlider from "./HeroSlider";
+import { GhostButton, PrimaryButton } from "./ui/UiPrimitives";
 
 export default function Hero() {
+  const MOBILE_HERO_BREAKPOINT = 1024;
+  const [isMobileLayout, setIsMobileLayout] = useState(false);
+
+  useEffect(() => {
+    const syncLayout = () => {
+      setIsMobileLayout(window.innerWidth < MOBILE_HERO_BREAKPOINT);
+    };
+
+    syncLayout();
+    window.addEventListener("resize", syncLayout);
+    return () => window.removeEventListener("resize", syncLayout);
+  }, []);
+
   return (
     <section className="w-full relative overflow-hidden">
       {/* Background gradient — tall hero area with angled bottom */}
@@ -15,94 +30,103 @@ export default function Hero() {
         }}
       />
 
-      <div className="max-w-[1440px] mx-auto px-[55px]">
-        {/* Main content row */}
-        <div className="hero-main-row" style={{ paddingTop: 40, gap: 40 }}>
-          {/* Left visual area — Hero Slider */}
-          <div
-            className="hero-slider-col"
-            style={{
-              maxWidth: 750,
-            }}
-          >
-            <HeroSlider />
-          </div>
-
-          {/* Right text content */}
-          <div className="hero-text-col" style={{ paddingTop: 20 }}>
-            {/* Title — Ayandeh-Bold responsive white */}
-            <h1
-              className="font-ayandeh font-bold text-white text-right"
-              style={{ fontSize: "clamp(28px, 2.78vw, 40px)", lineHeight: 1.4 }}
-            >
+      <div className="hero-shell max-w-[1440px] mx-auto">
+        {isMobileLayout ? (
+          <div className="hero-mobile-stack">
+            <h1 className="hero-mobile-title font-ayandeh font-bold text-white">
               طلوع؛ اکوسیستم آموزش، محصول و راهکار برای چالش‌های شما
             </h1>
 
-            {/* Subtitle — Kalameh-Regular responsive white */}
-            <p
-              className="font-kalameh text-white text-right mt-6"
-              style={{ fontSize: "clamp(16px, 1.67vw, 24px)", lineHeight: 1.65 }}
-            >
+            <div className="hero-mobile-slider" style={{ maxWidth: 750 }}>
+              <HeroSlider />
+            </div>
+
+            <p className="hero-mobile-desc font-kalameh" style={{ color: "#D3DDF7" }}>
               آموزش‌های حضوری و آنلاین برنامه‌نویسی، محصولات هوش مصنوعی مثل
               &laquo;معلم‌یار&raquo;، و اجرای سامانه‌های سفارشی برای شما
             </p>
 
-            {/* Buttons row — RTL flex naturally starts from right */}
-            <div className="flex items-center mt-8" style={{ gap: 16 }}>
-              {/* Primary CTA — white bg */}
-              <button
-                className="flex items-center bg-white hover:shadow-md transition font-kalameh text-base text-black"
+            <div className="hero-mobile-cta">
+              <PrimaryButton
+                className="font-kalameh text-base"
                 style={{
-                  height: 54,
-                  borderRadius: 16,
-                  padding: "0 20px",
-                  gap: 8,
+                  height: 56,
+                  padding: "0 22px",
+                  fontSize: 15,
                 }}
               >
-                <span>مشاهده دوره‌ها</span>
-                <div style={{ transform: "rotate(180deg)", display: "flex", alignItems: "center" }}>
-                  <HugeiconsIcon icon={ArrowRight01Icon} size={24} color="#1E3A8A" strokeWidth={1.8} />
+                <div className="ui-btn-icon" style={{ transform: "rotate(180deg)" }}>
+                  <HugeiconsIcon icon={ArrowRight01Icon} size={22} color="#FFFFFF" strokeWidth={1.8} />
                 </div>
-              </button>
-              {/* Secondary — white 30% bg */}
-              <button
-                className="font-kalameh text-base text-white"
-                style={{
-                  height: 54,
-                  borderRadius: 16,
-                  padding: "0 20px",
-                  background: "rgba(255,255,255,0.3)",
-                }}
-              >
-                محصولات
-              </button>
-            </div>
-
-            {/* Stats row */}
-            <div className="flex mt-12" style={{ gap: "clamp(24px, 4vw, 60px)" }}>
-              {[
-                { value: "+100", label: "دانشجوی آکادمی" },
-                { value: "+12", label: "پروژه/همکاری سازمانی" },
-                { value: "97%", label: "رضایت کاربران" },
-              ].map((s) => (
-                <div key={s.label} style={{ textAlign: "center" }}>
-                  <span
-                    className="font-satoshi font-bold block text-primary-light"
-                    style={{ fontSize: "clamp(32px, 3.33vw, 48px)" }}
-                  >
-                    {s.value}
-                  </span>
-                  <span
-                    className="font-ayandeh block text-text-muted mt-1"
-                    style={{ fontSize: 16 }}
-                  >
-                    {s.label}
-                  </span>
-                </div>
-              ))}
+                <span className="ui-btn-label">مشاهده دوره‌ها</span>
+              </PrimaryButton>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="hero-desktop-wrap">
+            {/* Main content row */}
+            <div className="hero-main-row" style={{ paddingTop: 40, gap: 40 }}>
+              {/* Left visual area — Hero Slider */}
+              <div
+                className="hero-slider-col"
+                style={{
+                  maxWidth: 750,
+                }}
+              >
+                <HeroSlider />
+              </div>
+
+              {/* Right text content */}
+              <div className="hero-text-col" style={{ paddingTop: 20 }}>
+                {/* Title — Ayandeh-Bold responsive white */}
+                <h1
+                  className="font-ayandeh font-bold text-white text-right"
+                  style={{ fontSize: "clamp(29px, 2.85vw, 42px)", lineHeight: 1.42 }}
+                >
+                  طلوع؛ اکوسیستم آموزش، محصول و راهکار برای چالش‌های شما
+                </h1>
+
+                {/* Subtitle — Kalameh-Regular responsive white */}
+                <p
+                  className="font-kalameh text-white text-right mt-6"
+                  style={{ fontSize: "clamp(17px, 1.72vw, 25px)", lineHeight: 1.7, color: "#D3DDF7" }}
+                >
+                  آموزش‌های حضوری و آنلاین برنامه‌نویسی، محصولات هوش مصنوعی مثل
+                  &laquo;معلم‌یار&raquo;، و اجرای سامانه‌های سفارشی برای شما
+                </p>
+
+                {/* Buttons row — RTL flex naturally starts from right */}
+                <div className="flex items-center mt-8" style={{ gap: 16 }}>
+                  {/* Primary CTA — white bg */}
+                  <PrimaryButton
+                    className="font-kalameh text-base"
+                    style={{
+                      height: 60,
+                      padding: "0 24px",
+                      fontSize: 16,
+                    }}
+                  >
+                    <div className="ui-btn-icon" style={{ transform: "rotate(180deg)" }}>
+                      <HugeiconsIcon icon={ArrowRight01Icon} size={24} color="#FFFFFF" strokeWidth={1.8} />
+                    </div>
+                    <span className="ui-btn-label">مشاهده دوره‌ها</span>
+                  </PrimaryButton>
+                  {/* Secondary — white 30% bg */}
+                  <GhostButton
+                    className="font-kalameh text-base"
+                    style={{
+                      height: 60,
+                      padding: "0 24px",
+                      fontSize: 16,
+                    }}
+                  >
+                    محصولات
+                  </GhostButton>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

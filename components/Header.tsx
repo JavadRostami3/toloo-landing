@@ -8,22 +8,41 @@ interface PillSize { w: number; h: number }
 
 function LiquidGlassPill({
   children,
-  height = 82,
+  height,
+  borderRadius = 999,
+  style,
+  overlayColor = "rgba(11,18,32,0.42)",
+  shadow = "0 12px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.12)",
+  enableRefraction = true,
 }: {
   children: React.ReactNode;
   height?: number;
+  borderRadius?: number;
+  style?: React.CSSProperties;
+  overlayColor?: string;
+  shadow?: string;
+  enableRefraction?: boolean;
 }) {
   const rawId = useId();
   const filterId = `lg${rawId.replace(/:/g, "")}`;
   const pillRef = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<PillSize>({ w: 1369, h: height });
+  const [size, setSize] = useState<PillSize>({ w: 1369, h: height ?? 82 });
 
   useEffect(() => {
     if (!pillRef.current) return;
+    const node = pillRef.current;
+    const syncSize = () => {
+      setSize({ w: Math.round(node.clientWidth), h: Math.round(node.clientHeight) });
+    };
+
+    syncSize();
+
     const ro = new ResizeObserver(([entry]) => {
-      setSize({ w: Math.round(entry.contentRect.width), h: Math.round(entry.contentRect.height) });
+      const width = Math.round(node.clientWidth || entry.contentRect.width);
+      const heightPx = Math.round(node.clientHeight || entry.contentRect.height);
+      setSize({ w: width, h: heightPx });
     });
-    ro.observe(pillRef.current);
+    ro.observe(node);
     return () => ro.disconnect();
   }, []);
 
@@ -35,15 +54,16 @@ function LiquidGlassPill({
       style={{
         position: "relative",
         overflow: "hidden",
-        borderRadius: 999,
-        height,
-        boxShadow: "0 12px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.12)",
+        borderRadius,
+        ...(height ? { height } : {}),
+        boxShadow: shadow,
+        ...style,
       }}
     >
       {/* SVG filter definition — sized to match the pill so feImage tiles correctly */}
       <svg
         aria-hidden
-        style={{ position: "absolute", width: size.w, height: size.h, pointerEvents: "none", zIndex: 0 }}
+        style={{ position: "absolute", left: 0, top: 0, width: size.w, height: size.h, pointerEvents: "none", zIndex: 0 }}
       >
         <defs>
           <filter id={filterId} x="-35%" y="-35%" width="170%" height="170%" colorInterpolationFilters="sRGB">
@@ -99,7 +119,7 @@ function LiquidGlassPill({
       {/* Glass layer: displacement refraction + backdrop blur */}
       <span style={{
         position: "absolute", inset: 0,
-        filter: `url("#${filterId}")`,
+        filter: enableRefraction ? `url("#${filterId}")` : "none",
         backdropFilter: "blur(20px) saturate(140%)",
         WebkitBackdropFilter: "blur(20px) saturate(140%)",
         zIndex: 1,
@@ -108,12 +128,12 @@ function LiquidGlassPill({
       {/* Dark tint overlay */}
       <span style={{
         position: "absolute", inset: 0,
-        background: "rgba(11,18,32,0.42)",
+        background: overlayColor,
         zIndex: 2,
       }} />
 
       {/* Content — above all glass layers */}
-      <div style={{ position: "relative", zIndex: 3, height: "100%" }}>
+      <div style={{ position: "relative", zIndex: 3, ...(height ? { height: "100%" } : {}) }}>
         {children}
       </div>
     </div>
@@ -122,6 +142,23 @@ function LiquidGlassPill({
 
 export default function Header() {
   const navItems = ["آکادمی", "محصولات", "پروژه ها", "درباره ما", "تماس با ما"];
+  const COMPACT_BREAKPOINT = 1050;
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isCompactHeader, setIsCompactHeader] = useState(false);
+
+  useEffect(() => {
+    const syncHeaderMode = () => {
+      const compact = window.innerWidth < COMPACT_BREAKPOINT;
+      setIsCompactHeader(compact);
+      if (!compact) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    syncHeaderMode();
+    window.addEventListener("resize", syncHeaderMode);
+    return () => window.removeEventListener("resize", syncHeaderMode);
+  }, []);
 
   return (
     <header
@@ -130,14 +167,15 @@ export default function Header() {
     >
       <div
         className="pointer-events-none"
-        style={{ maxWidth: 1440, margin: "0 auto", padding: "16px 28px 0" }}
+        style={{ maxWidth: 1440, margin: "0 auto", padding: "16px 28px 0", position: "relative" }}
       >
         <LiquidGlassPill height={82}>
+          {/* Desktop header */}
           <div
             className="pointer-events-auto"
             style={{
               height: "100%",
-              display: "flex",
+              display: isCompactHeader ? "none" : "flex",
               alignItems: "center",
               justifyContent: "space-between",
               padding: "0 28px",
@@ -181,24 +219,168 @@ export default function Header() {
               className="font-kalameh font-medium"
               style={{
                 fontSize: 14,
-                borderRadius: 99,
-                height: 46,
+                height: 52,
                 padding: "0 24px",
-                background: "#3B82F6",
-                color: "#fff",
-                border: "none",
+                minWidth: 112,
+                borderRadius: 18,
+                border: "1px solid rgba(142, 191, 255, 0.34)",
+                background: "#2f86f6",
+                color: "#ffffff",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                boxShadow: "none",
                 cursor: "pointer",
                 flexShrink: 0,
-                boxShadow: "0 2px 12px rgba(59,130,246,0.35)",
-                transition: "background 0.2s",
               }}
-              onMouseEnter={e => (e.currentTarget.style.background = "#60A5FA")}
-              onMouseLeave={e => (e.currentTarget.style.background = "#3B82F6")}
             >
               ثبت سفارش
             </button>
           </div>
+
+          {/* Mobile header */}
+          <div
+            className="pointer-events-auto"
+            style={{
+              height: "100%",
+              display: isCompactHeader ? "flex" : "none",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 16px",
+              position: "relative",
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                left: 16,
+                top: "50%",
+                transform: "translateY(-50%)",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <button
+                className="font-kalameh font-medium"
+                style={{
+                  fontSize: 13,
+                  height: 40,
+                  padding: "0 14px",
+                  minWidth: 86,
+                  borderRadius: 14,
+                  border: "1px solid rgba(142, 191, 255, 0.34)",
+                  background: "#2f86f6",
+                  color: "#ffffff",
+                  lineHeight: 1,
+                  whiteSpace: "nowrap",
+                  boxShadow: "none",
+                  cursor: "pointer",
+                  flexShrink: 0,
+                }}
+              >
+                ثبت سفارش
+              </button>
+            </div>
+
+            <div
+              style={{
+                position: "absolute",
+                right: 16,
+                top: "50%",
+                transform: "translateY(-50%)",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <button
+                aria-label={mobileMenuOpen ? "بستن منو" : "باز کردن منو"}
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                className="font-kalameh"
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 12,
+                  border: "1px solid rgba(145, 176, 246, 0.35)",
+                  background: "rgba(63, 109, 214, 0.18)",
+                  color: "#EAF1FF",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  fontSize: 22,
+                  lineHeight: 1,
+                  flexShrink: 0,
+                }}
+              >
+                {mobileMenuOpen ? "\u00D7" : "\u2261"}
+              </button>
+            </div>
+
+            <div
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: "50%",
+                transform: "translate(-50%, -50%)",
+                width: 46,
+                height: 46,
+                pointerEvents: "none",
+              }}
+            >
+              <img
+                src="/logo/Toloo-logo.png"
+                alt="Toloo"
+                style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+              />
+            </div>
+          </div>
         </LiquidGlassPill>
+
+        {mobileMenuOpen && isCompactHeader && (
+          <div
+            className="pointer-events-auto"
+            style={{
+              marginTop: 10,
+              width: "100%",
+              display: "flex",
+              justifyContent: "flex-start",
+            }}
+          >
+            <LiquidGlassPill
+              borderRadius={14}
+              enableRefraction={false}
+              overlayColor="rgba(6, 12, 28, 0.84)"
+              shadow="0 8px 26px rgba(0,0,0,0.42), inset 0 0 0 1px rgba(255,255,255,0.1)"
+              style={{
+                minWidth: 178,
+                width: "fit-content",
+                maxWidth: "92vw",
+                padding: "10px 14px",
+              }}
+            >
+              <nav style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+                {navItems.map((item) => (
+                  <a
+                    key={item}
+                    href="#"
+                    className="font-kalameh"
+                    style={{
+                      fontSize: 15,
+                      color: "#E5E7EB",
+                      textDecoration: "none",
+                      textAlign: "right",
+                      lineHeight: "28px",
+                      padding: "7px 0",
+                      whiteSpace: "nowrap",
+                    }}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item}
+                  </a>
+                ))}
+              </nav>
+            </LiquidGlassPill>
+          </div>
+        )}
       </div>
     </header>
   );

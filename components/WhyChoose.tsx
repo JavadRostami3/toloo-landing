@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CustomerService01Icon, GraduateMaleIcon, Route02Icon, Target02Icon } from "@hugeicons/core-free-icons";
+import { IconBadge, SectionBody, SectionTitle, SurfaceCard } from "./ui/UiPrimitives";
 
 export default function WhyChoose() {
   const cards = [
@@ -28,82 +29,66 @@ export default function WhyChoose() {
   const renderIcon = (type: string) => {
     switch (type) {
       case "target":
-        return <HugeiconsIcon icon={Target02Icon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
+        return <HugeiconsIcon icon={Target02Icon} size={24} color="#E8F0FF" strokeWidth={1.7} />;
       case "route":
-        return <HugeiconsIcon icon={Route02Icon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
+        return <HugeiconsIcon icon={Route02Icon} size={24} color="#E8F0FF" strokeWidth={1.7} />;
       case "support":
-        return <HugeiconsIcon icon={CustomerService01Icon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
+        return <HugeiconsIcon icon={CustomerService01Icon} size={24} color="#E8F0FF" strokeWidth={1.7} />;
       case "mortarboard":
-        return <HugeiconsIcon icon={GraduateMaleIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
+        return <HugeiconsIcon icon={GraduateMaleIcon} size={24} color="#E8F0FF" strokeWidth={1.7} />;
       default:
         return null;
     }
   };
 
   return (
-    <section className="w-full bg-section" style={{ minHeight: 883 }}>
-      <div className="max-w-[1440px] mx-auto px-[55px]" style={{ paddingTop: 40 }}>
+    <section className="w-full bg-section whychoose-section">
+      <div className="whychoose-shell max-w-[1440px] mx-auto">
         {/* Section header — centered */}
-        <div className="flex flex-col items-center" style={{ marginBottom: 63 }}>
-          <h2
-            className="font-kalameh font-normal text-center text-dark"
-            style={{ fontSize: 40, lineHeight: "54px", letterSpacing: "-1.92px" }}
-          >
+        <div className="whychoose-head flex flex-col items-center">
+          <SectionTitle className="text-center whychoose-main-title" style={{ letterSpacing: "-0.6px" }}>
             چرا طلوع را انتخاب کنید؟
-          </h2>
-          <p
-            className="font-opensans text-center text-text-body"
-            style={{ fontSize: 20, lineHeight: "32px", marginTop: 24 }}
-          >
+          </SectionTitle>
+          <SectionBody className="text-center whychoose-main-desc">
             ما فقط آموزش نمی‌دهیم؛ مسیر یادگیری، محصول و اجرای واقعی را در کنار هم ارائه می‌کنیم.
-          </p>
+          </SectionBody>
         </div>
 
         {/* 2x2 grid — 1330px wide, gap=24px */}
-        <div
-          className="grid grid-cols-2"
-          style={{ gap: 24 }}
-        >
+        <div className="whychoose-grid">
           {cards.map((card) => (
-            <div
+            <SurfaceCard
               key={card.title}
-              className="bg-card-bg border border-line"
-              style={{ borderRadius: 24, padding: 40, height: 303 }}
+              className="whychoose-card"
+              style={{ padding: "clamp(22px, 3vw, 34px)", minHeight: "clamp(250px, 25vw, 303px)" }}
             >
               {/* Icon circle — 96x96 glassmorphism */}
-              <div
-                className="flex items-center justify-center"
+              <IconBadge
+                className="whychoose-icon"
                 style={{
-                  width: 96,
-                  height: 96,
-                  borderRadius: "50%",
-                  background: "rgba(59,130,246,0.14)",
-                  border: "1px solid rgba(96,165,250,0.25)",
-                  boxShadow: "0 8px 18px rgba(0,0,0,0.2)",
-                  backdropFilter: "blur(1.5px)",
-                  marginBottom: 32,
+                  marginBottom: 20,
                   float: "right",
                 }}
               >
                 {renderIcon(card.icon)}
-              </div>
+              </IconBadge>
 
               {/* Text content */}
-              <div style={{ paddingTop: 128 }}>
+              <div className="whychoose-card-content" style={{ paddingTop: 98 }}>
                 <h3
-                  className="font-kalameh font-normal text-dark text-right"
-                  style={{ fontSize: 19, lineHeight: "28px", letterSpacing: "-0.2px", marginBottom: 12 }}
+                  className="ui-title text-right"
+                  style={{ fontSize: "clamp(21px, 2.2vw, 24px)", lineHeight: "clamp(32px, 3vw, 34px)", marginBottom: 10 }}
                 >
                   {card.title}
                 </h3>
                 <p
-                  className="font-kalameh font-normal text-text-body text-right whitespace-pre-line"
-                  style={{ fontSize: 16, lineHeight: "27px", letterSpacing: "-0.2px" }}
+                  className="font-kalameh text-right whitespace-pre-line"
+                  style={{ fontSize: "clamp(15px, 1.5vw, 17px)", lineHeight: "clamp(27px, 2.3vw, 30px)", color: "#C4D2EF" }}
                 >
                   {card.desc}
                 </p>
               </div>
-            </div>
+            </SurfaceCard>
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ClipboardIcon, ComputerIcon, GraduateMaleIcon } from "@hugeicons/core-free-icons";
+import { SurfaceCard } from "./ui/UiPrimitives";
 
 export default function WhatWeDo() {
   const cards = [
@@ -23,11 +24,11 @@ export default function WhatWeDo() {
   const renderIcon = (type: string) => {
     switch (type) {
       case "clipboard":
-        return <HugeiconsIcon icon={ClipboardIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
+        return <HugeiconsIcon icon={ClipboardIcon} size={24} color="#E8F0FF" strokeWidth={1.7} />;
       case "pc-case":
-        return <HugeiconsIcon icon={ComputerIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
+        return <HugeiconsIcon icon={ComputerIcon} size={24} color="#E8F0FF" strokeWidth={1.7} />;
       case "mortarboard":
-        return <HugeiconsIcon icon={GraduateMaleIcon} size={24} color="#1E3A8A" strokeWidth={1.5} />;
+        return <HugeiconsIcon icon={GraduateMaleIcon} size={24} color="#E8F0FF" strokeWidth={1.7} />;
       default:
         return null;
     }
@@ -36,46 +37,59 @@ export default function WhatWeDo() {
   return (
     <section className="w-full bg-section">
       {/* Section starts at y=648.75 in design, h=384 */}
-      <div className="max-w-[1440px] mx-auto px-[55px]" style={{ paddingTop: 40, paddingBottom: 40 }}>
+      <div
+        className="max-w-[1440px] mx-auto px-[55px]"
+        style={{
+          paddingTop: "clamp(20px, 3.5vw, 40px)",
+          paddingBottom: "clamp(20px, 3.5vw, 40px)",
+          paddingRight: "clamp(16px, 3.8vw, 55px)",
+          paddingLeft: "clamp(16px, 3.8vw, 55px)",
+        }}
+      >
         {/* 3-column grid, gap=24px between cards */}
-        <div className="grid grid-cols-3" style={{ gap: 24 }}>
+        <div className="whatwedo-grid" style={{ gap: 24 }}>
           {cards.map((card) => (
-            <div
+            <SurfaceCard
               key={card.title}
-              className="bg-card-bg border border-line"
-              style={{ borderRadius: 24, padding: 40, height: 384 }}
+              style={{
+                padding: "clamp(20px, 3vw, 34px)",
+                minHeight: "clamp(300px, 38vw, 384px)",
+                borderRadius: 18,
+                background: "#132042",
+                border: "1px solid rgba(180, 203, 255, 0.55)",
+                boxShadow: "none",
+              }}
             >
-              {/* Icon circle — 96x96 with glassmorphism */}
+              {/* Flat icon circle */}
               <div
                 className="flex items-center justify-center"
                 style={{
-                  width: 96,
-                  height: 96,
-                  borderRadius: "50%",
-                  background: "rgba(59,130,246,0.14)",
-                  border: "1px solid rgba(96,165,250,0.25)",
-                  boxShadow: "0 8px 18px rgba(0,0,0,0.2)",
-                  backdropFilter: "blur(1.5px)",
-                  marginBottom: 32,
+                  width: 80,
+                  height: 80,
+                  borderRadius: 999,
+                  background: "#24406f",
+                  border: "1px solid rgba(169, 198, 255, 0.65)",
+                  boxShadow: "none",
+                  marginBottom: 26,
                 }}
               >
                 {renderIcon(card.icon)}
               </div>
               {/* Title — Kalameh-Regular 18.9px, lh28, ls -0.2 */}
               <h3
-                className="font-kalameh font-normal text-dark text-right"
-                style={{ fontSize: 19, lineHeight: "28px", letterSpacing: "-0.2px", marginBottom: 12 }}
+                className="font-kalameh text-right ui-title"
+                style={{ fontSize: 24, lineHeight: "35px", marginBottom: 12 }}
               >
                 {card.title}
               </h3>
               {/* Description — Kalameh-Regular 16px, ls -0.2 */}
               <p
-                className="font-kalameh font-normal text-text-body text-right"
-                style={{ fontSize: 16, lineHeight: "27px", letterSpacing: "-0.2px" }}
+                className="font-kalameh text-right"
+                style={{ fontSize: 17, lineHeight: "30px", color: "#C3D0EF" }}
               >
                 {card.desc}
               </p>
-            </div>
+            </SurfaceCard>
           ))}
         </div>
       </div>
