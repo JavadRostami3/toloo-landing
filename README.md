@@ -20,6 +20,24 @@ npm run build
 npm start
 ```
 
+### صفحات تازه
+
+- `/news` — فهرست خبرها با تصویر شاخص
+- `/news/[slug]` — قالب صفحه‌ی هر خبر
+- `/newsletter` — صفحه‌ی خبرنامه و آرشیو شماره‌ها
+
+### اتصال به Strapi
+
+برای اتصال فرانت به Strapi، فایل `.env.example` را کپی کرده و مقادیر زیر را تنظیم کنید:
+
+```bash
+NEXT_PUBLIC_STRAPI_URL=http://localhost:1337
+STRAPI_URL=http://localhost:1337
+STRAPI_API_TOKEN=
+```
+
+مدل‌های محتوایی پیشنهادی و endpointهای مورد انتظار در `cms/README.md` مستند شده‌اند. تا قبل از آماده‌شدن CMS، فرانت از داده‌ی نمایشی داخلی استفاده می‌کند تا توسعه‌ی UI متوقف نشود.
+
 ### فونت‌ها
 
 فونت **Kalameh** در `public/fonts/` قرار دارد.  

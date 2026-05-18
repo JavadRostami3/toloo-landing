@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "newsletter_subscribers",
+  "info": {
+    "singularName": "newsletter-subscriber",
+    "pluralName": "newsletter-subscribers",
+    "displayName": "Newsletter Subscriber",
+    "description": "People subscribed to the newsletter"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["active", "unsubscribed"],
+      "required": true,
+      "default": "active"
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": ["footer", "newsletter-page", "admin"],
+      "required": true,
+      "default": "newsletter-page"
+    },
+    "subscribedAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

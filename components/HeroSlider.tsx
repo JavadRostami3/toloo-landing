@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
 
 interface SlideData {
@@ -82,12 +83,17 @@ export default function HeroSlider() {
                 </div>
 
                 {/* Product screenshot */}
-                <img
-                  className="hero-slider__card-image"
-                  src={slide.image}
-                  alt={slide.title}
-                  draggable={false}
-                />
+                <div className="hero-slider__card-image-wrap">
+                  <Image
+                    className="hero-slider__card-image"
+                    src={slide.image}
+                    alt={slide.title}
+                    fill
+                    sizes="(max-width: 767px) 67vw, (max-width: 1200px) 42vw, 500px"
+                    priority={index === 0}
+                    draggable={false}
+                  />
+                </div>
               </div>
             </div>
           );

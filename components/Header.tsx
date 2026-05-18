@@ -1,8 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-
-// Noise texture — exact same asset that liquid-glass-react uses as displacement source
-const DM =
-  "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";
 
 interface PillSize { w: number; h: number }
 
@@ -31,19 +29,40 @@ function LiquidGlassPill({
   useEffect(() => {
     if (!pillRef.current) return;
     const node = pillRef.current;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const updateSize = (width: number, heightPx: number) => {
+      setSize((current) =>
+        current.w === width && current.h === heightPx
+          ? current
+          : { w: width, h: heightPx }
+      );
+    };
+
     const syncSize = () => {
-      setSize({ w: Math.round(node.clientWidth), h: Math.round(node.clientHeight) });
+      updateSize(Math.round(node.clientWidth), Math.round(node.clientHeight));
     };
 
     syncSize();
 
     const ro = new ResizeObserver(([entry]) => {
-      const width = Math.round(node.clientWidth || entry.contentRect.width);
-      const heightPx = Math.round(node.clientHeight || entry.contentRect.height);
-      setSize({ w: width, h: heightPx });
+      if (resizeTimer) {
+        clearTimeout(resizeTimer);
+      }
+
+      resizeTimer = setTimeout(() => {
+        const width = Math.round(node.clientWidth || entry.contentRect.width);
+        const heightPx = Math.round(node.clientHeight || entry.contentRect.height);
+        updateSize(width, heightPx);
+      }, 50);
     });
     ro.observe(node);
-    return () => ro.disconnect();
+    return () => {
+      if (resizeTimer) {
+        clearTimeout(resizeTimer);
+      }
+      ro.disconnect();
+    };
   }, []);
 
   const s = 58; // displacement scale
@@ -51,6 +70,7 @@ function LiquidGlassPill({
   return (
     <div
       ref={pillRef}
+      className="liquid-glass-pill"
       style={{
         position: "relative",
         overflow: "hidden",
@@ -71,7 +91,7 @@ function LiquidGlassPill({
             <feImage
               x="0" y="0" width="100%" height="100%"
               result="DISPLACEMENT_MAP"
-              href={`data:image/jpeg;base64,${DM}`}
+              href="/noise.jpg"
               preserveAspectRatio="xMidYMid slice"
             />
             {/* Edge intensity from texture luminance */}
@@ -117,7 +137,7 @@ function LiquidGlassPill({
       </svg>
 
       {/* Glass layer: displacement refraction + backdrop blur */}
-      <span style={{
+      <span className="liquid-glass-pill__glass will-change-transform" style={{
         position: "absolute", inset: 0,
         filter: enableRefraction ? `url("#${filterId}")` : "none",
         backdropFilter: "blur(20px) saturate(140%)",
@@ -126,14 +146,14 @@ function LiquidGlassPill({
       }} />
 
       {/* Dark tint overlay */}
-      <span style={{
+      <span className="liquid-glass-pill__tint" style={{
         position: "absolute", inset: 0,
         background: overlayColor,
         zIndex: 2,
       }} />
 
       {/* Content — above all glass layers */}
-      <div style={{ position: "relative", zIndex: 3, ...(height ? { height: "100%" } : {}) }}>
+      <div className="liquid-glass-pill__content" style={{ position: "relative", zIndex: 3, ...(height ? { height: "100%" } : {}) }}>
         {children}
       </div>
     </div>
@@ -141,23 +161,26 @@ function LiquidGlassPill({
 }
 
 export default function Header() {
-  const navItems = ["آکادمی", "محصولات", "پروژه ها", "درباره ما", "تماس با ما"];
-  const COMPACT_BREAKPOINT = 1050;
+  const navItems = [
+    { label: "آکادمی", href: "#" },
+    { label: "محصولات", href: "#" },
+    { label: "پروژه ها", href: "#" },
+    { label: "اخبار", href: "/news" },
+    { label: "درباره ما", href: "#" },
+    { label: "تماس با ما", href: "#" },
+  ];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isCompactHeader, setIsCompactHeader] = useState(false);
 
   useEffect(() => {
-    const syncHeaderMode = () => {
-      const compact = window.innerWidth < COMPACT_BREAKPOINT;
-      setIsCompactHeader(compact);
-      if (!compact) {
+    const desktopQuery = window.matchMedia("(min-width: 1050px)");
+    const closeMenuOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
         setMobileMenuOpen(false);
       }
     };
 
-    syncHeaderMode();
-    window.addEventListener("resize", syncHeaderMode);
-    return () => window.removeEventListener("resize", syncHeaderMode);
+    desktopQuery.addEventListener("change", closeMenuOnDesktop);
+    return () => desktopQuery.removeEventListener("change", closeMenuOnDesktop);
   }, []);
 
   return (
@@ -172,10 +195,9 @@ export default function Header() {
         <LiquidGlassPill height={82}>
           {/* Desktop header */}
           <div
-            className="pointer-events-auto"
+            className="header-desktop pointer-events-auto"
             style={{
               height: "100%",
-              display: isCompactHeader ? "none" : "flex",
               alignItems: "center",
               justifyContent: "space-between",
               padding: "0 28px",
@@ -183,9 +205,11 @@ export default function Header() {
           >
             {/* Logo — right in RTL */}
             <div style={{ width: 52, height: 52, flexShrink: 0 }}>
-              <img
+              <Image
                 src="/logo/Toloo-logo.png"
                 alt="Toloo"
+                width={52}
+                height={52}
                 style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
               />
             </div>
@@ -193,9 +217,9 @@ export default function Header() {
             {/* Nav */}
             <nav style={{ display: "flex", alignItems: "center", gap: 32 }}>
               {navItems.map((item) => (
-                <a
-                  key={item}
-                  href="#"
+                <Link
+                  key={item.label}
+                  href={item.href}
                   className="font-kalameh"
                   style={{
                     fontSize: 16,
@@ -209,8 +233,8 @@ export default function Header() {
                   onMouseEnter={e => (e.currentTarget.style.color = "#93C5FD")}
                   onMouseLeave={e => (e.currentTarget.style.color = "#E5E7EB")}
                 >
-                  {item}
-                </a>
+                  {item.label}
+                </Link>
               ))}
             </nav>
 
@@ -239,10 +263,9 @@ export default function Header() {
 
           {/* Mobile header */}
           <div
-            className="pointer-events-auto"
+            className="header-mobile pointer-events-auto"
             style={{
               height: "100%",
-              display: isCompactHeader ? "flex" : "none",
               alignItems: "center",
               justifyContent: "center",
               padding: "0 16px",
@@ -326,22 +349,23 @@ export default function Header() {
                 pointerEvents: "none",
               }}
             >
-              <img
+              <Image
                 src="/logo/Toloo-logo.png"
                 alt="Toloo"
+                width={46}
+                height={46}
                 style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
               />
             </div>
           </div>
         </LiquidGlassPill>
 
-        {mobileMenuOpen && isCompactHeader && (
+        {mobileMenuOpen && (
           <div
-            className="pointer-events-auto"
+            className="header-mobile-menu pointer-events-auto"
             style={{
               marginTop: 10,
               width: "100%",
-              display: "flex",
               justifyContent: "flex-start",
             }}
           >
@@ -359,9 +383,9 @@ export default function Header() {
             >
               <nav style={{ display: "flex", flexDirection: "column", gap: 0 }}>
                 {navItems.map((item) => (
-                  <a
-                    key={item}
-                    href="#"
+                  <Link
+                    key={item.label}
+                    href={item.href}
                     className="font-kalameh"
                     style={{
                       fontSize: 15,
@@ -374,8 +398,8 @@ export default function Header() {
                     }}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 ))}
               </nav>
             </LiquidGlassPill>

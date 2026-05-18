@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { InstagramIcon, Linkedin02Icon, NewTwitterIcon, TelegramIcon } from "@hugeicons/core-free-icons";
-import { Input } from "@/components/ui/input";
+import NewsletterSignupForm from "./NewsletterSignupForm";
 
 export default function Footer() {
   return (
@@ -15,6 +15,8 @@ export default function Footer() {
               <div className="flex flex-col">
                 <FooterLink>درباره ما</FooterLink>
                 <FooterLink>تماس با ما</FooterLink>
+                <FooterLink href="/news">اخبار</FooterLink>
+                <FooterLink href="/newsletter">خبرنامه</FooterLink>
                 <FooterLink>فرصت‌های همکاری</FooterLink>
                 <FooterLink>قوانین و شرایط</FooterLink>
                 <FooterLink>حریم خصوصی</FooterLink>
@@ -80,27 +82,7 @@ export default function Footer() {
             </div>
 
             {/* Email subscription */}
-            <div className="footer-subscribe">
-              <Input
-                type="email"
-                name="newsletterEmail"
-                placeholder="ایمیل خود را وارد کنید"
-                className="footer-subscribe-input"
-                style={{
-                  direction: "rtl",
-                  fontFamily: "Sahel, Tahoma, sans-serif",
-                }}
-              />
-              <button
-                type="button"
-                className="footer-subscribe-button"
-                style={{
-                  fontFamily: "Kalameh, Tahoma, sans-serif",
-                }}
-              >
-                عضویت
-              </button>
-            </div>
+            <NewsletterSignupForm source="footer" compact />
 
             {/* Social icons */}
             <div className="footer-social" style={{ marginTop: 24 }}>
@@ -127,10 +109,10 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-function FooterLink({ children }: { children: React.ReactNode }) {
+function FooterLink({ children, href = "#" }: { children: React.ReactNode; href?: string }) {
   return (
     <a
-      href="#"
+      href={href}
       className="font-sahel hover:opacity-80 transition-opacity block"
       style={{
         fontSize: 15,
